@@ -1,0 +1,92 @@
+#include <iostream>
+#include <string>
+#include <vector>
+
+using namespace std;
+
+// Estructura para almacenar la información de cada cliente
+struct Cliente {
+    string nombre;
+    int prendas;
+    int canastas;
+    bool pagoAdelantado;
+};
+
+int main() {
+    vector<Cliente> clientes;
+    const double precioPorCanasta = 22.0;
+    int opcion;
+
+    cout << "===== Bienvenido a la Lavandería =====\n";
+
+    do {
+        cout << "\nMenu:\n";
+        cout << "1. Registrar cliente\n";
+        cout << "2. Ver lista de clientes\n";
+        cout << "3. Salir\n";
+        cout << "Seleccione una opción: ";
+        cin >> opcion;
+
+        switch(opcion) {
+            case 1: {
+                Cliente c;
+                cout << "\nIngrese el nombre del cliente: ";
+                cin.ignore();
+                getline(cin, c.nombre);
+
+                cout << "Ingrese el número de prendas: ";
+                cin >> c.prendas;
+
+                cout << "Ingrese el número de canastas que deja el cliente: ";
+                cin >> c.canastas;
+
+                char pago;
+                do {
+                    cout << "¿El cliente pagó por adelantado? (s/n): ";
+                    cin >> pago;
+
+                    if (pago != 's' && pago != 'S' && pago != 'n' && pago != 'N') {
+                        cout << "Entrada inválida. Solo ingrese 's' para sí o 'n' para no.\n";
+                    }
+                } while (pago != 's' && pago != 'S' && pago != 'n' && pago != 'N');
+
+                c.pagoAdelantado = (pago == 's' || pago == 'S');
+
+                clientes.push_back(c);
+
+                cout << "Cliente registrado exitosamente.\n";
+                break;
+            }
+            case 2: {
+                if (clientes.empty()) {
+                    cout << "\nNo hay clientes registrados.\n";
+                    break;
+                }
+
+                cout << "\n===== Lista de Clientes =====\n";
+
+                for (size_t i = 0; i < clientes.size(); i++) {
+                    Cliente c = clientes[i];
+                    double totalCliente = c.canastas * precioPorCanasta;
+
+                    cout << "\nCliente #" << i + 1 << ":\n";
+                    cout << "Nombre: " << c.nombre << "\n";
+                    cout << "Prendas: " << c.prendas << "\n";
+                    cout << "Canastas ingresadas: " << c.canastas << "\n";
+                    cout << "Pago: " << (c.pagoAdelantado ? "Adelantado" : "Al entregar") << "\n";
+                    cout << "Total a pagar: $" << totalCliente << "\n";
+                }
+
+                break;
+            }
+            case 3:
+                cout << "Saliendo del sistema. Gracias!\n";
+                break;
+            default:
+                cout << "Opción inválida, intente de nuevo.\n";
+        }
+    } while(opcion != 3);
+
+    return 0;
+}
+
